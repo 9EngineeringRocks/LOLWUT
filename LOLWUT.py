@@ -1094,7 +1094,7 @@ def plot_satellite_charging_graphs(electron_df, proton_df, impact_time, event_ty
                     label = energy.replace(" keV", "").replace("-", "-") + " keV"
                     ax3.plot(energy_data.loc[valid_mask, 'time_tag'], flux_data[valid_mask], 
                             linewidth=2, label=label, alpha=0.8)
-    plt.tight_layout()  
+        plt.tight_layout()  
         
         if impact_time is not None:
             ax3.axvline(x=impact_time, color='red', linestyle='--', linewidth=2, 
