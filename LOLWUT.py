@@ -1039,6 +1039,7 @@ def plot_satellite_charging_graphs(electron_df, proton_df, impact_time, event_ty
     legend1 = ax1.legend(fontsize=8, facecolor='black', edgecolor='white', loc='upper left')
     for text in legend1.get_texts():
         text.set_color('white')
+    plt.tight_layout()
     
     # Internal Charging (higher energy electrons: >1.5 MeV)
     ax2.set_facecolor('black')
@@ -1075,6 +1076,7 @@ def plot_satellite_charging_graphs(electron_df, proton_df, impact_time, event_ty
     legend2 = ax2.legend(fontsize=8, facecolor='black', edgecolor='white', loc='upper left')
     for text in legend2.get_texts():
         text.set_color('white')
+    plt.tight_layout()
     
     # Single Event Upsets (high energy protons: >5 MeV)
     ax3.set_facecolor('black')
@@ -1092,6 +1094,7 @@ def plot_satellite_charging_graphs(electron_df, proton_df, impact_time, event_ty
                     label = energy.replace(" keV", "").replace("-", "-") + " keV"
                     ax3.plot(energy_data.loc[valid_mask, 'time_tag'], flux_data[valid_mask], 
                             linewidth=2, label=label, alpha=0.8)
+    plt.tight_layout()  
         
         if impact_time is not None:
             ax3.axvline(x=impact_time, color='red', linestyle='--', linewidth=2, 
